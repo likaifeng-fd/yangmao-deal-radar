@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羊毛情报局 · Yangmao Deal Radar</title>
+<meta name="description" content="免费福利情报：AI 会员、免费 API、Token、服务器、域名、正版软件与游戏，分级收录、官方核实、风险标注。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>🐑 羊毛情报局</h1>
+    <p class="tagline">Yangmao Deal Radar · 免费福利分级收录，官方核实优先，风险标签说清。</p>
+    <p class="boundary">只做信息整理：不代付、不绑卡、不提交个人信息、不代注册/领取。领取请在官方页面自行操作。</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索产品或福利…" aria-label="搜索">
+      <select id="category" aria-label="分类筛选">
+        <option value="">全部分类</option>
+        <option value="ai-membership">AI 会员</option>
+        <option value="api-credits">免费 API / Token</option>
+        <option value="servers">服务器</option>
+        <option value="domains">域名</option>
+        <option value="software">正版软件</option>
+        <option value="games">游戏</option>
+        <option value="memberships">各类会员</option>
+        <option value="other">其他</option>
+      </select>
+      <select id="tier" aria-label="等级筛选">
+        <option value="">全部等级</option>
+        <option value="S">🔴 S级</option>
+        <option value="A">🟠 A级</option>
+        <option value="B">🟢 B级</option>
+        <option value="C">⚪ C级</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<nav class="sections" id="sections" aria-label="专区"></nav>
+
+<main>
+  <p id="status" class="status" role="status"></p>
+  <section id="cards" class="cards"></section>
+  <p id="empty" class="empty" hidden>这个专区暂时没有符合条件的福利。</p>
+</main>
+
+<footer>
+  <p>数据来自 <code>data/deals.json</code>；未核实条目显示“查看来源”，不冒充官方领取。收藏与已领取状态保存在你的浏览器本地。</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
