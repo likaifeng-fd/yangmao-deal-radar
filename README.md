@@ -58,7 +58,7 @@ python3 tools/pipeline.py --apply            # 合并已核实候选并归档过
 ## 数据格式
 
 见 [docs/data-format.md](docs/data-format.md) 与 `data/schema.json`。
-仓库内的 `data/deals.json` 是**示例数据**（含公开活动的通用示例与明显标注 `sample` 的虚构条目），领取前请以官方页面为准。
+仓库内的 `data/deals.json` 是**真实收录数据**（同步自羊毛情报局的每日收录，已移除个人状态）；标注「未核实」的条目来自第三方来源，领取前请以官方页面为准。双击打开 `index.html` 时看到的是内置示例 fallback。
 
 ## 安全边界
 
