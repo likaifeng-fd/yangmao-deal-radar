@@ -14,6 +14,7 @@
 - **本地持久化**：收藏与已领取状态保存在浏览器 `localStorage`，刷新不丢失
 - **手机适配**：卡片式布局，窄屏单列
 - **数据工具**（Python 标准库，零依赖）：数据校验、Markdown 福利日报生成
+- **自动抓取与核实流水线**：多源抓取（Epic 官方接口 / Hacker News / GitHub / RSS）、去重、S/A/B/C 初评、风险标签提取、官方域名核实，默认 dry-run 生成候选报告，见 [docs/pipeline.md](docs/pipeline.md)
 
 ## 分级标准
 
@@ -45,6 +46,15 @@ python3 tools/report.py data/deals.json -o report.md
 python3 -m unittest discover -s tests -v           # 运行测试
 ```
 
+自动抓取与核实流水线（默认 dry-run，只生成候选报告不动数据）：
+
+```bash
+python3 tools/pipeline.py                    # 抓取全部启用源，生成 candidates.json/.md
+python3 tools/pipeline.py --source epic      # 只跑某个源
+python3 tools/pipeline.py --offline-fixture  # 离线样例跑通全流程
+python3 tools/pipeline.py --apply            # 合并已核实候选并归档过期条目
+```
+
 ## 数据格式
 
 见 [docs/data-format.md](docs/data-format.md) 与 `data/schema.json`。
@@ -65,9 +75,10 @@ python3 -m unittest discover -s tests -v           # 运行测试
 
 - [x] 静态网页（六专区、筛选、收藏/已领取持久化）
 - [x] 数据格式 + JSON Schema + 校验工具 + 日报生成
-- [ ] 自动抓取与官方页核实流水线（多来源：X / Reddit / GitHub / 论坛 / 官网，中英日三语）
-- [ ] 有效性巡检：24 小时截止提醒、失效自动归档
-- [ ] 定时更新与日报推送（GitHub Actions）
+- [x] 自动抓取与官方页核实流水线（Epic 官方接口 / Hacker News / GitHub / RSS，含去重、初评、风险标签与官方域名核实）
+- [ ] 更多来源与三语搜索（X / Reddit / 论坛 / 官网，中英日）
+- [ ] 有效性巡检：24 小时截止提醒、失效自动归档（流水线 --apply 已支持过期归档）
+- [x] 定时抓取与候选报告（GitHub Actions，每天北京时间 08:00/12:00/20:00 dry-run）
 - [ ] 手动添加福利的表单界面
 
 ## 许可证
