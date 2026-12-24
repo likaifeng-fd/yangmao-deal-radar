@@ -1,0 +1,36 @@
+name: Deal pipeline (dry-run)
+
+# Fetches public sources, grades/verifies candidates and uploads the
+# report as an artifact. It deliberately does NOT commit anything to
+# main: unverified third-party candidates must be reviewed by a human
+# first. To auto-merge *verified* candidates instead, change the run
+# step to `python3 tools/pipeline.py --apply --out-dir pipeline-out`
+# and add a commit step (permissions: contents: write) that commits
+# data/deals.json. Only official-source candidates can be verified,
+# so --apply without --min-score never merges third-party items.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Beijing time 08:00 / 12:00 / 20:00 (UTC+8) = UTC 00:00 / 04:00 / 12:00
+    - cron: "0 0,4,12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run pipeline (dry-run)
+        run: python3 tools/pipeline.py --out-dir pipeline-out
+      - name: Upload candidates report
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidates-report
+          path: pipeline-out/
+          retention-days: 14
