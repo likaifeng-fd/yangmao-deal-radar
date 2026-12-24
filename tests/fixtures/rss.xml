@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Feed</title>
+    <link>https://feed.example.com/</link>
+    <item>
+      <title>Free game giveaway this week</title>
+      <link>https://games.example.com/giveaway?utm_medium=rss</link>
+      <description>Limited-time free game, claim before it ends. Region restrictions may apply.</description>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Acme open source credits</title>
+      <link>https://acme.example.com/oss</link>
+      <description>Same offer as the Hacker News post, for dedupe testing.</description>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
