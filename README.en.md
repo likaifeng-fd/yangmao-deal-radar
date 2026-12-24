@@ -68,8 +68,10 @@ python3 tools/pipeline.py --apply            # merge verified, archive expired
 ## Data format
 
 See [docs/data-format.md](docs/data-format.md) and `data/schema.json`.
-The bundled `data/deals.json` contains **sample data**; always check the
-official page before claiming anything.
+The bundled `data/deals.json` contains **real curated deals** synced from
+the daily Yangmao Deal Radar collection (personal state removed). Entries
+marked unverified come from third-party sources; always check the official
+page before claiming anything.
 
 ## Safety boundaries
 
