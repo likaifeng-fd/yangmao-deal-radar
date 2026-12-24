@@ -22,6 +22,11 @@ verification, auto-renewal) spelled out.
 - **Mobile friendly** card layout
 - **Data tools** (Python standard library only): validation and a Markdown
   daily report generator
+- **Automated fetching & verification pipeline**: multi-source fetching
+  (official Epic API / Hacker News / GitHub / RSS), de-duplication,
+  heuristic S/A/B/C grading, risk-label extraction and official-domain
+  verification; dry-run candidate reports by default — see
+  [docs/pipeline.md](docs/pipeline.md)
 
 ## Tiers
 
@@ -50,6 +55,16 @@ python3 tools/report.py data/deals.json
 python3 -m unittest discover -s tests -v
 ```
 
+Automated fetching & verification pipeline (dry-run by default; writes a
+candidates report and does not touch the data file):
+
+```bash
+python3 tools/pipeline.py                    # fetch all enabled sources
+python3 tools/pipeline.py --source epic      # one source only
+python3 tools/pipeline.py --offline-fixture  # offline run on bundled fixtures
+python3 tools/pipeline.py --apply            # merge verified, archive expired
+```
+
 ## Data format
 
 See [docs/data-format.md](docs/data-format.md) and `data/schema.json`.
@@ -73,9 +88,14 @@ New deals, expired-deal reports and code improvements are welcome — see
 
 - [x] Static site (sections, filters, favorites/claimed persistence)
 - [x] Data format + JSON Schema + validator + report generator
-- [ ] Automated fetching & official-page verification pipeline
+- [x] Automated fetching & official-page verification pipeline (Epic API /
+  Hacker News / GitHub / RSS, with dedupe, grading, risk labels and
+  official-domain verification)
+- [ ] More sources and trilingual search (X / Reddit / forums / official sites)
 - [ ] Validity checks: 24h deadline reminders, auto-archiving expired deals
-- [ ] Scheduled updates and daily report delivery (GitHub Actions)
+  (pipeline `--apply` already archives expired entries)
+- [x] Scheduled fetching with candidate reports (GitHub Actions, dry-run
+  at 08:00/12:00/20:00 Beijing time)
 - [ ] Manual "add a deal" form
 
 ## License
